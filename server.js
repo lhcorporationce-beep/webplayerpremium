@@ -9,6 +9,7 @@
  *   PORT            porta (padrão 3000)
  *   ALLOWED_HOSTS   (recomendado) hosts IPTV permitidos, separados por vírgula
  *                   ex: ALLOWED_HOSTS=meuservidor.com,painel.meuservidor.com
+ *                   use ALLOWED_HOSTS=* para liberar QUALQUER servidor (menos seguro; IPs internos continuam bloqueados)
  *   ALLOW_PRIVATE   1 = permite IPs internos (só para testes)
  *   FFMPEG          caminho do ffmpeg (padrão: ffmpeg). Usado para converter filmes MKV/AVI/HEVC.
  *   MAX_TRANSCODES  conversões simultâneas (padrão 2)
@@ -87,7 +88,7 @@ function upstream(target, req, res, hops) {
   if (!/^https?:$/.test(u.protocol)) return sendErr(res, 400, 'Protocolo não permitido');
   const host = u.hostname.toLowerCase();
   const AL = allowedHosts();
-  if (AL.length && hops === 0 && !AL.includes(host)) return sendErr(res, 403, 'Servidor não permitido');
+  if (AL.length && hops === 0 && !AL.includes('*') && !AL.includes(host)) return sendErr(res, 403, 'Servidor não permitido');
 
   const bare = host.replace(/^\[|\]$/g, '');
   if (net.isIP(bare) && !ALLOW_PRIVATE && isPrivateIp(bare)) return sendErr(res, 403, 'Endereço não permitido');
@@ -150,7 +151,7 @@ function checkTarget(t) {
   let u; try { u = new URL(t); } catch { return 'URL inválida'; }
   if (!/^https?:$/.test(u.protocol)) return 'Protocolo não permitido';
   const AL = allowedHosts();
-  if (AL.length && !AL.includes(u.hostname.toLowerCase())) return 'Servidor não permitido';
+  if (AL.length && !AL.includes('*') && !AL.includes(u.hostname.toLowerCase())) return 'Servidor não permitido';
   return null;
 }
 function sameOrigin(req) {
