@@ -628,6 +628,14 @@ function groupLive(){
       if(!pos.has(k)){pos.set(k,out.length);mem.set(k,[]);out.push(it)}
       mem.get(k).push({it,q:qi.q,base:qi.base});
     }
+    // canal 4K solto (ex.: categoria só de 4K): junta ao canal de mesmo nome, se houver um único
+    const byName=new Map();
+    for(const k of mem.keys()){const nb=k.split('|')[1];if(!byName.has(nb))byName.set(nb,[]);byName.get(nb).push(k)}
+    for(const k of [...mem.keys()]){
+      const m=mem.get(k);if(m.length!==1||!(k[0]==='|'||/^(4K|8K)/.test(m[0].q)))continue;
+      const c=byName.get(k.split('|')[1]).filter(x=>x!==k&&mem.has(x));
+      if(c.length===1){mem.get(c[0]).push(m[0]);mem.delete(k);out[pos.get(k)]=null}
+    }
     for(const [k,m] of mem){
       if(m.length<2)continue;
       const cnt={};m.forEach(x=>{cnt[x.q]=(cnt[x.q]||0)+1;if(cnt[x.q]>1)x.q+=' ('+cnt[x.q]+')'});
@@ -636,7 +644,7 @@ function groupLive(){
       out[pos.get(k)]={...prim,name:m.find(x=>x.it===prim).base,img:prim.img||(m.find(x=>x.it.img)||{it:{}}).it.img,alts,
         cats:[...new Set(m.map(x=>String(x.it.cat)))],sn:m.map(x=>x.it.name).join(' ')};
     }
-    D.live=out;D.__g=1;
+    D.live=out.filter(Boolean);D.__g=1;
   }
   for(const g of D.live)if(g.alts)for(const a of g.alts)idx.set(String(a.id),g);
   LIVEIDX=idx;
