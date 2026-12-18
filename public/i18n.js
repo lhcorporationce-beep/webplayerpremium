@@ -1,6 +1,7 @@
 /* Traduções do IPTV PREMIUM Player. Português é o idioma original do app. */
 (function(){
 const EN={
+'Versão do canal':'Channel version','Resolução do vídeo':'Video resolution','Canal indisponível nesta qualidade. Escolha outra em Ajustes › Qualidade.':'Channel unavailable in this quality. Pick another in Settings › Quality.','Qualidade: ':'Quality: ',
 'Configuração inicial':'Initial setup',
 'Informe os dados do seu acesso. Isso é feito só uma vez neste aparelho.':'Enter your access details. You only do this once on this device.',
 'Xtream Codes':'Xtream Codes','Lista M3U':'M3U playlist',
@@ -58,6 +59,7 @@ const EN={
 'Automático (testar todos)':'Automatic (try all)','Converter formatos não suportados':'Convert unsupported formats','Filmes em MKV/AVI/HEVC são convertidos pelo servidor para tocar no navegador.':'MKV/AVI/HEVC movies are converted by the server so they play in the browser.','Convertendo o filme para o seu navegador…':'Converting the movie for your browser…','Conversão indisponível neste servidor.':'Conversion is not available on this server.','Não foi possível converter este título.':'Could not convert this title.','Servidor não permitido':'Server not allowed','Não foi possível conectar ao servidor IPTV. Confira o endereço e a porta.':'Could not connect to the IPTV server. Check the address and port.','O servidor respondeu uma página da web em vez de dados. Confira a URL e a porta, ou se o servidor bloqueia este site.':'The server returned a web page instead of data. Check the URL and port, or whether the server blocks this site.','Resposta inválida do servidor IPTV.':'Invalid response from the IPTV server.','Escolher categorias':'Choose categories','Escolher categorias adultas':'Choose adult categories','Marque o que deve ser bloqueado. As já detectadas aparecem marcadas.':'Check what should be blocked. Already detected ones are checked.','Salvar':'Save'
 };
 const ES={
+'Versão do canal':'Versión del canal','Resolução do vídeo':'Resolución del video','Canal indisponível nesta qualidade. Escolha outra em Ajustes › Qualidade.':'Canal no disponible en esta calidad. Elige otra en Ajustes › Calidad.','Qualidade: ':'Calidad: ',
 'Configuração inicial':'Configuración inicial',
 'Informe os dados do seu acesso. Isso é feito só uma vez neste aparelho.':'Ingresa los datos de tu acceso. Solo se hace una vez en este dispositivo.',
 'Xtream Codes':'Xtream Codes','Lista M3U':'Lista M3U',
