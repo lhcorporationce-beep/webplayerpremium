@@ -768,7 +768,7 @@ function renderHome(q){
   const hero=pool.length?pool[Math.floor(Math.random()*Math.min(8,pool.length))]:null;
   if(!hero&&!rows.length){C.innerHTML='<div class="empty">Nada para mostrar ainda.</div>';return}
   const qt='<div class="qt">'+[['live','📺','Ao vivo','Canais agora'],['movie','🎬','Filmes','Catálogo'],['series','🍿','Séries','Temporadas'],['guide','📅','Guia','Programação']].map(([t,i,l,s])=>`<button data-go="${t}"><span>${i}</span>${l}<small>${s}</small></button>`).join('')+'</div>';
-  C.innerHTML=(hero?heroHtml(hero):'')+qt+rows.map((r,i)=>`<div class="rowh"><h3>${esc(r.title)}</h3><button data-ri="${i}">Ver tudo ›</button></div><div class="row" data-r="${i}">${r.items.map(x=>cardEl(x,F,H)).join('')}</div>`).join('');
+  C.innerHTML=(hero?heroHtml(hero):'')+rows.map((r,i)=>`<div class="rowh"><h3>${esc(r.title)}</h3><button data-ri="${i}">Ver tudo ›</button></div><div class="row" data-r="${i}">${r.items.map(x=>cardEl(x,F,H)).join('')}</div>`).join('');
   C.querySelectorAll('.qt [data-go]').forEach(b=>b.onclick=()=>$(`#nav button[data-t="${b.dataset.go}"]`).click());
   rows.forEach((r,i)=>bindItems(C.querySelector(`.row[data-r="${i}"]`),r.items));
   C.querySelectorAll('.rowh button').forEach(b=>b.onclick=()=>{const l=rows[+b.dataset.ri].link;tab=l.t;cat=l.c||'all';$('#q').value='';$$('#nav button').forEach(x=>x.classList.toggle('on',x.dataset.t===tab));render()});
@@ -969,7 +969,7 @@ V.addEventListener('timeupdate',()=>{if(isTc()&&!tcDrag){const t=curT();$('#tcr'
 function play(ctx,alt){
   const same=!!(playCtx&&playCtx.it===ctx.it);playCtx=ctx;V.controls=!ctx.live;if(!same)wd.tries=0;$('#player').classList.remove('hide');$('#ptitle').textContent=ctx.title;{const hq=!(ctx.live&&ctx.it.alts&&ctx.it.alts.length>1);$('#pqb').classList.toggle('hide',hq);$('#pqb').textContent=ctx.q||'';if(hq||!same)$('#pqm').classList.add('hide')}$('#perr').textContent='';
   $('#pnext').classList.toggle('hide',!ctx.next);$('#pprev').classList.toggle('hide',!ctx.prev);$('#ppip').classList.toggle('hide',!document.pictureInPictureEnabled);
-  const hasEpg=ctx.live&&acc.mode==='x';$('#pgbtn').classList.toggle('hide',!hasEpg);$('#psub').textContent='';
+  const hasEpg=ctx.live&&acc.mode==='x';$('#pgbtn').classList.toggle('hide',!hasEpg);$('#pfav').classList.toggle('hide',!ctx.live);$('#plbtn').classList.toggle('hide',!ctx.live);if(!ctx.live)$('#plist').classList.add('hide');$('#psub').textContent='';
   if(hasEpg){epgGet(ctx.it.id,false).then(l=>{if(!l||!playCtx||playCtx.it!==ctx.it)return;const{now,next}=nowNext(l);$('#psub').textContent=now?`Agora: ${now.t} (${hm(now.s)}–${hm(now.e)})`+(next?`  •  Depois: ${next.t}`:''):''});if(!$('#pepg').classList.contains('hide'))epgLoad()}else $('#pepg').classList.add('hide');$('#pnext').textContent=ctx.live?'▶':'Próximo ▶';stop();
   const E=ENG,raw=(E==='mpegts'&&ctx.live&&/\.m3u8/i.test(ctx.url))?ctx.url.replace(/\.m3u8.*$/i,'.ts'):ctx.url,url=px(raw),isHls=/\.m3u8(\?|$)/i.test(raw)||(ctx.live&&!/\.ts(\?|$)/i.test(raw));
   const err=m=>{$('#perr').textContent=m};
@@ -1271,10 +1271,10 @@ document.addEventListener('keydown',e=>{
   if(tag==='SELECT')return;
   const arrows=['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'];
   if(playerOpen&&!modalOpen){
-    if(k==='l'||k==='L'){plToggle();return}
+    if((k==='l'||k==='L')&&playCtx?.live){plToggle();return}
     if((k==='g'||k==='G')&&playCtx?.live&&acc.mode==='x'){epgToggle();return}
     if(k==='s'||k==='S'){$('#psbtn').click();return}
-    if(k==='d'||k==='D'){$('#pfav').click();return}
+    if((k==='d'||k==='D')&&playCtx?.live){$('#pfav').click();return}
     if(k==='a'||k==='A'){fitNext();return}
     if(k==='f'||k==='F'){toggleFS();return}
     if(!panelsOpen()){
